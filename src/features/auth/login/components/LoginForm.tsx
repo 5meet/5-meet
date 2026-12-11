@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRouter } from "next/navigation";
@@ -16,6 +15,8 @@ import SocialLoginButton from "../../components/SocialLoginButton";
 import { loginAction } from "../actions/loginActions";
 import { useDebouncedTrigger } from "@/lib/hooks/useDebouncedTrigger";
 import { useModal } from "@/contexts/ModalContext";
+import Link from "next/link";
+import SocialLoginButton2 from "../../components/SocialLoginButton2";
 
 interface LoginFormProps {
   redirect: string;
@@ -26,21 +27,13 @@ interface LoginFormValue {
   password: string;
 }
 
-
-
 export default function LoginForm({ redirect }: LoginFormProps) {
   const {
     register,
     handleSubmit,
     watch,
     trigger,
-    formState: {
-      errors,
-      isValid,
-      touchedFields,
-      isSubmitting,
-      isValidating,
-    },
+    formState: { errors, isValid, touchedFields, isSubmitting, isValidating },
   } = useForm<LoginFormValue>({ mode: "onBlur" });
 
   const { openAlert } = useModal();
@@ -170,14 +163,12 @@ export default function LoginForm({ redirect }: LoginFormProps) {
       {/* 소셜 로그인 구분선 */}
       <div className="my-8 flex items-center gap-3" aria-hidden="true">
         <div className="h-px flex-1 bg-gray-300" />
-        <span className="text-sm text-gray-500">
-          SNS 계정으로 로그인
-        </span>
+        <span className="text-sm text-gray-500">SNS 계정으로 로그인</span>
         <div className="h-px flex-1 bg-gray-300" />
       </div>
 
       <div className="flex w-full flex-col gap-3 min-[744px]:flex-row">
-        <SocialLoginButton
+        {/* <SocialLoginButton
           provider="google"
           redirect={redirect}
           className="min-[744px]:min-w-0 min-[744px]:flex-1"
@@ -186,7 +177,9 @@ export default function LoginForm({ redirect }: LoginFormProps) {
           provider="kakao"
           redirect={redirect}
           className="min-[744px]:min-w-0 min-[744px]:flex-1"
-        />
+        /> */}
+        <SocialLoginButton2 provider="google" redirect={redirect} />
+        <SocialLoginButton2 provider="kakao" redirect={redirect} />
       </div>
 
       {/* 회원가입 이동 */}
